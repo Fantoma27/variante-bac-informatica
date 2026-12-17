@@ -116,19 +116,83 @@ void v023_3()
 }
 
 // recap 2 ex 5
+// a)
+void stergereElem(int v[100], int &n, int k)
+{
+    for(int i = k; i < n - 1; i++)
+    {
+        v[i] = v[i + 1];
+    }
+    n--;
+}
 
 void sterge(int v[100], int &n, int i, int j)
 {
-    for(int k = i; k <= j; k++)
+    int nr = j - i + 1;
+    while(nr != 0)
     {
-        
+        stergereElem(v, n, i);
+        nr--;
     }
 }
+// 0  1  2  3  4  5
+// 10 20 30 40 50 60
 
-void v026_4()
+void v026_4a()
 {
     int v[100] = {10, 20, 30, 40, 50, 60};
     int n = 6, i = 2, j = 4;
+    sterge(v, n, i, j);
+    for(int i = 0; i < n; i++)
+    {
+        cout << v[i] << ' ';
+    }
+}
+
+// b)
+
+fstream finex2("date/026-4/NUMERE.IN");
+
+void stergereDuplicate(int v[100], int &n)
+{
+    int k, l;
+    for(int i = 0; i < n - 1; i++)
+    {
+        if(v[i] == v[i + 1])
+        {
+            k = i;
+            l = i;
+            for(int j = i; j < n - 1; j++)
+            {
+                if(v[j] == v[j + 1])
+                {
+                    l++;
+                }
+                else
+                {
+                    break;
+                }
+            }
+            sterge(v, n, k + 1, l);
+        }
+    }
+}
+
+void v026_4b()
+{
+    int n;
+    int v[100];
+    finex2 >> n;
+    for(int i = 0; i < n; i++)
+    {
+        finex2 >> v[i];
+    }
+    stergereDuplicate(v, n);
+    for(int i = 0; i < n; i++)
+    {
+        cout << v[i] << ' ';
+    }
+
 }
 
 #endif
