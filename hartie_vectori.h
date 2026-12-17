@@ -74,7 +74,13 @@ void v075_2()
             }
     for(int i = 0; i < 6; i++)
         cout<<x[i]<<" ";
-    }
+}
+
+// recap 3 ex1 v041_1()
+// raspuns: d) daca intr un vector sunt numai valori pozitive atunci nu poate exista o valoare maxima negativa
+
+
+
 
 
 #endif

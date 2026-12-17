@@ -22,10 +22,11 @@ bool intersectareaIntervalelor(int n1, int n2, int m1, int m2)
     return true;
 }
 
-ifstream fin("bac.txt");
+
 
 void v023_4()
 {
+    ifstream fin("bac.txt");
     int a[100];
     int b[100];
     int n;
