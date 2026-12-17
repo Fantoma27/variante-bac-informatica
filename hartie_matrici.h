@@ -36,4 +36,38 @@ void v059_II4()
     cout << penultimaLinieSubDiagSecundara(i, j);
 }
 
+
+
+// recap matrici ex11 - v049_II2
+// n = 20 => (20*20 - 20) / 2 = 380 / 2 = 190
+// raspuns: c. 190
+
+void v049_II2()
+{
+    int n = 20;
+    cout << (n * (n - 1)) / 2;
+}
+
+// recap matrici ex12 - v080_II1
+// i=1: k=1 -> 1 2 3 4 5 6 7 8
+// i=2: k=2 -> 2 3 4 5 6 7 8 9
+// ...
+// i=8: k=8 -> 8 9 10 11 12 13 14 15
+// a[8][8] = 15 (raspuns b)
+
+void v080_II1()
+{
+    int a[9][9], i, j, k;
+    for(i = 1; i <= 8; i++)
+    {
+        k = i;
+        for(j = 1; j <= 8; j++)
+        {
+            a[i][j] = k;
+            k = k + 1;
+        }
+    }
+    cout << a[8][8];
+}
+
 #endif

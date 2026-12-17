@@ -52,4 +52,47 @@ void v092_3()
     primeleMElem(v, n, m);
 }
 
+// recap 2 ex 6:
+
+ifstream ffin("date/003-3/NR.TXT");
+
+void bubbleSort(int v[100], int n)
+{
+    bool sortat;
+    do
+    {
+        sortat = true;
+        for(int i = 0; i < n - 1; i++)
+        {
+            if(v[i] > v[i + 1])
+            {
+                int aux = v[i];
+                v[i] = v[i + 1];
+                v[i + 1] = aux;
+                sortat = false;
+            }
+        }
+    }
+    while(sortat == false);
+}
+
+void v003_3()
+{
+    int v[100];
+    int n = 0, x;
+    while(ffin >> x)
+    {
+        v[n] = x;
+        n++;
+    }
+    bubbleSort(v, n);
+    for(int i = 0; i < n; i++)
+    {
+        if(cateCifre(v[i]) == 3)
+        {
+            cout << v[i] << ' ';
+        }
+    }
+}
+
 #endif

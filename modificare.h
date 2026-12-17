@@ -36,4 +36,99 @@ void v020_3()
     }
 }
 
+// variante-bac-vectori pdf 3.1
+
+//2 * (n / 3) = 2 * (9 / 3) = 2 * 3 = 6
+
+void interschimbareParCuImpar(int v[100], int n)
+{
+    int minn = 4001, maxx = -1, k, l;
+    for(int i = 0; i < n / 3; i++)
+    {
+        if(v[i] % 2 == 0 && v[i] < minn)
+        {
+            minn = v[i];
+            k = i;
+        }
+    }
+    for(int i = n - 1; i >= 2 * (n / 3); i--)
+    {
+        if(v[i] % 2 != 0 && v[i] > maxx)
+        {
+            maxx = v[i];
+            l = i;
+        }
+    }
+    if(minn != 4001 && maxx != -1)
+    {
+        v[k] = maxx;
+        v[l] = minn;
+        for(int i = 0; i < n; i++)
+        {
+            cout << v[i] << ' ';
+        }
+    }
+}
+
+void rearanjarePermutariStergereConstruire31()
+{
+    int v[100] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    int n = 9;
+    interschimbareParCuImpar(v, n);
+}
+
+
+// recap 2 ex 4:
+
+void shift(int n, int x[100])
+{
+    int aux = x[0];
+    for(int i = 0; i < n - 1; i++)
+    {
+        x[i] = x[i + 1];
+    }
+    x[n - 1] = aux;
+}
+
+void inversare(int n, int x[100])
+{
+    for(int k = n; k >= 2; k--)
+    {
+        shift(k, x);
+    }
+}
+
+void v023_3()
+{
+    int v[100] = {1, 2, 3, 4, 5};
+    int n1 = 4, n2 = 5;
+    // a)
+    shift(n1, v);
+    for(int i = 0; i < n1; i++)
+        cout << v[i] << " ";
+    cout << endl;
+
+    // b)
+    int x[100] = {1, 2, 3, 4, 5};
+    inversare(n2, x);
+    for(int i = 0; i < n2; i++)
+        cout << x[i] << " ";
+}
+
+// recap 2 ex 5
+
+void sterge(int v[100], int &n, int i, int j)
+{
+    for(int k = i; k <= j; k++)
+    {
+        
+    }
+}
+
+void v026_4()
+{
+    int v[100] = {10, 20, 30, 40, 50, 60};
+    int n = 6, i = 2, j = 4;
+}
+
 #endif

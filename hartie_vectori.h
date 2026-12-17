@@ -38,7 +38,42 @@ for(i=1;i<5;i++)
         }
 */
 
+//       0  1  2   3  4  5
+// x = {10, 5, -6, 7, 0, -2}
+//
+// i  i < 4  i++  j = i + 1  j < 6  j++  if(x[i] > x[j])  aux = x[i]  x[i] = x[j]  x[j] = aux
+// 0  0 < 4       j = 1      1 < 6            10 > 5 da   aux = 10    x[i] = 5     x[j] = 10
+// x = {5, 10, -6, 7, 0, -2}
+//                j = 2      2 < 6             5 > -6da   aux = 5     x[i] = -6    x[j] = 5
+// x = {-6, 10, 5, 7, 0, -2}
+//                j = 3      3 < 6             -6 > 7 nu
+//                j = 4      4 < 6             -6 > 0 nu
+//                j = 5      5 < 6             -6 > -2nu
+//                j = 6      6 < 6nu
+// 1  1 < 4       j = 1      1 < 6             10 > 5da   aux = 10    x[i] = 5     x[j] = 10
+// x = {-6, 5, 10, 7, -2}
+//                           2 < 6             5 > 10nu
+//                           3 < 6             5 > 7nu
+//                           4 < 6             5 > -2     aux = 5     x[i] = -2    x[j] = 5
+// x = {-6, -2, 10, 7, 5}
+//                           5 < 6             -6 > 5nu
+//                           6 < 6nu
+// 2  2 < 4  ...    programul merge pana la i < 4 deci ultimele 2 elem raman nearanjate deci afiseaza:
+// -6, -2, 0, 5, 10, 7
 
+/*void v075_2()
+{
+    for(int i = 0; i < 4; i++)
+f       for(int j = i + 1; j < 6; j++)
+            if(x[i] > x[j])
+            {
+            aux = x[i];
+            x[i] = x[j];
+            x[j] = aux;
+            }
+    for(i = 0; i < 6; i++)
+        cout<<x[i]<<" ";
+    }*/
 
 
 #endif
