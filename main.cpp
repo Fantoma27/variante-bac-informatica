@@ -17,7 +17,7 @@ using namespace std;
 
 int main()
 {
-	v026_4b();
+	v075_2();
 	return 0;
 
 }

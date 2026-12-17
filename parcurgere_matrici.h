@@ -129,7 +129,33 @@ void v011_II5()
     };
     int n = 3, m = 5;
     maximulDinMinime(a, n, m);
+}
 
+// recap matrici ex13 - v009_II5
+
+void afisareChenar(int a[25][25], int n)
+{
+    for(int j = 0; j < n; j++)
+        cout << a[0][j] << " ";
+    for(int i = 1; i < n; i++)
+        cout << a[i][n - 1] << " ";
+    for(int j = n - 2; j >= 0; j--)
+        cout << a[n - 1][j] << " ";
+    for(int i = n - 2; i >= 1; i--)
+        cout << a[i][0] << " ";
+}
+
+void v009_II5()
+{
+    int n = 5;
+    int a[25][25] = {
+        {1, 2, 3, 4, 5},
+        {6, 7, 8, 9, 1},
+        {2, 3, 4, 5, 6},
+        {7, 8, 9, 1, 2},
+        {3, 4, 5, 6, 7}
+    };
+    afisareChenar(a, n);
 }
 
 #endif

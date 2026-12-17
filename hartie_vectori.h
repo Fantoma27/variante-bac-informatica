@@ -60,20 +60,21 @@ for(i=1;i<5;i++)
 //                           6 < 6nu
 // 2  2 < 4  ...    programul merge pana la i < 4 deci ultimele 2 elem raman nearanjate deci afiseaza:
 // -6, -2, 0, 5, 10, 7
-
-/*void v075_2()
+//x0 =10,  x1 =5,  x2 =-6,  x3 =7,  x4 =0,  x5 =-2
+void v075_2()
 {
+    int x[100] = {10, 5, -6, 7, 0, -2};
     for(int i = 0; i < 4; i++)
-f       for(int j = i + 1; j < 6; j++)
+       for(int j = i + 1; j < 6; j++)
             if(x[i] > x[j])
             {
-            aux = x[i];
+            int aux = x[i];
             x[i] = x[j];
             x[j] = aux;
             }
-    for(i = 0; i < 6; i++)
+    for(int i = 0; i < 6; i++)
         cout<<x[i]<<" ";
-    }*/
+    }
 
 
 #endif

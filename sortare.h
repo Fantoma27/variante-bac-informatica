@@ -88,9 +88,13 @@ void v003_3()
     bubbleSort(v, n);
     for(int i = 0; i < n; i++)
     {
-        if(cateCifre(v[i]) == 3)
+        if(cateCifre(v[i]) >= 3)
         {
             cout << v[i] << ' ';
+        }
+        else
+        {
+            cout << "NU EXISTA";
         }
     }
 }
